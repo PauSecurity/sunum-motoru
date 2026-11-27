@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders Haritası Şablonu</title>
+  <style>
+    :root { --zemin: #0c1117; --yuzey: #151c25; --cizgi: #263241; --metin: #e6edf3; --soluk: #8b98a8; --vurgu: #3dd6c6; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(110% 80% at 50% -10%, #16242f 0%, var(--zemin) 60%);
+      color: var(--metin);
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+    body.dikey { overflow-y: auto; overflow-x: hidden; }
+    svg { display: block; width: 100%; height: 100%; }
+    text { fill: var(--metin); }
+    .soluk { fill: var(--soluk); }
+    .mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    [data-o] { transition: opacity .35s; }
+    .sonuk { opacity: .24; }
+  </style>
+</head>
+<body>
+  <!--
+    DİYAGRAM / HARİTA ŞABLONU:
+    1) Bir ders klasöründe "sahneler/harita/index.html" dosyası varsa öğretmen
+       panelinin üst çubuğunda otomatik olarak "◆ Diyagram" düğmesi çıkar!
+    2) Aynı sahne ders içinde normal adım olarak da kullanılabilir:
+         { tur: ozel, ad: harita, ayar: { odak: "b2", baslik: "...", alt: "..." } }
+    3) Hem tarayıcıda doğrudan (?odak=b2) hem /sun önizlemesinde hem canlı odada çalışır.
+  -->
+  <svg id="tuval" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <script src="/ders-sdk.js"></script>
+  <script>
+    const KUTULAR = [
+      { id: 'b1', no: '01', ad: 'Sunum Türleri', alt: 'Kapak · Liste · Akış · Kartlar', renk: '#818cf8' },
+      { id: 'b2', no: '02', ad: 'Etkileşimler', alt: 'Anket · Soru · Bayrak · İşaretle', renk: '#3dd6c6' },
+      { id: 'b3', no: '03', ad: 'Özel Sahneler', alt: 'HTML/JS · SDK · sunucu.mjs', renk: '#fbbf24' },
+      { id: 'b4', no: '04', ad: 'Kapanış', alt: 'Sıralama · Taslak (pasif) · Notlar', renk: '#4ade80' },
+    ]
+
+    const kac = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+    function ciz(ayar = {}) {
+      const dikey = innerHeight > innerWidth * 1.05
+      document.body.classList.toggle('dikey', dikey)
+
+      const odak = KUTULAR.some(k => k.id === ayar.odak) ? ayar.odak : 'hepsi'
+      const secili = KUTULAR.find(k => k.id === odak)
+      const baslik = ayar.baslik || 'DERS BÜYÜK RESMİ'
+      const alt = ayar.alt || (secili ? `📍 Buradayız: ${secili.no} · ${secili.ad}` : '4 bölüm · baştan sona akış')
+
+      const W = dikey ? 520 : 1440
+      const H = dikey ? 160 + KUTULAR.length * 165 : 540
+      const svg = document.getElementById('tuval')
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+      svg.style.height = dikey ? `${(innerWidth * H) / W}px` : '100%'
+
+      const kartlar = KUTULAR.map((k, i) => {
+        const x = dikey ? 35 : 50 + i * 345
+        const y = dikey ? 150 + i * 160 : 180
+        const w = dikey ? 450 : 300
+        const h = dikey ? 132 : 260
+        const aktif = odak === 'hepsi' || odak === k.id
+        const sinif = aktif ? '' : 'sonuk'
+        const cizgi = odak === k.id ? 3.5 : 2
+
+        const ok = i < KUTULAR.length - 1
+          ? (dikey
+              ? `<line x1="${W / 2}" y1="${y + h + 4}" x2="${W / 2}" y2="${y + h + 24}" stroke="var(--soluk)" stroke-width="2.5" stroke-dasharray="4 4"/>`
+              : `<line x1="${x + w + 8}" y1="${y + h / 2}" x2="${x + w + 37}" y2="${y + h / 2}" stroke="var(--soluk)" stroke-width="2.5" stroke-dasharray="4 4"/>`)
+          : ''
+
+        return `
+          <g data-o="${k.id}" class="${sinif}">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${k.renk}" fill-opacity=".1" stroke="${k.renk}" stroke-width="${cizgi}"/>
+            <text x="${x + 24}" y="${y + 44}" font-size="20" font-weight="800" class="mono" style="fill:${k.renk}">${kac(k.no)}</text>
+            <text x="${x + 24}" y="${y + 84}" font-size="25" font-weight="750">${kac(k.ad)}</text>
+            <text x="${x + 24}" y="${y + (dikey ? 112 : 130)}" font-size="15" class="soluk">${kac(k.alt)}</text>
+          </g>
+          ${ok}
+        `
+      }).join('')
+
+      svg.innerHTML = `
+        <text x="${W / 2}" y="68" text-anchor="middle" font-size="${dikey ? 32 : 44}" font-weight="800" letter-spacing="3">${kac(baslik)}</text>
+        <text x="${W / 2}" y="110" text-anchor="middle" font-size="${dikey ? 18 : 22}" style="fill:var(--vurgu)">${kac(alt)}</text>
+        ${kartlar}
+      `
+    }
+
+    let son = ''
+    function guncelle(ayar) {
+      const a = JSON.stringify(ayar || {})
+      if (a === son) return
+      son = a
+      ciz(ayar)
+    }
+
+    if (window.ders) ders.degisince(() => guncelle(ders.ayar))
+    guncelle(window.parent === window ? Object.fromEntries(new URLSearchParams(location.search)) : {})
+    addEventListener('resize', () => {
+      son = ''
+      guncelle((window.ders && ders.ayar) || Object.fromEntries(new URLSearchParams(location.search)))
+    })
+
+    // Tıklanınca odak iframe içine kayarsa ok tuşlarını sunuma ilet
+    addEventListener('keydown', e => {
+      if (window.parent === window) return
+      try {
+        window.parent.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, shiftKey: e.shiftKey, repeat: e.repeat, cancelable: true }))
+      } catch {}
+    })
+  </script>
+</body>
+</html>

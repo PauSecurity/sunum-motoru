@@ -1,0 +1,12 @@
+node_modules
+.git
+.nuxt
+.output
+.npm-cache
+.gecici
+.claude
+.idea
+.vscode
+.env
+.env.*
+*.log

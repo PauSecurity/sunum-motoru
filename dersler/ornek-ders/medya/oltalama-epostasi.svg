@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <!-- Kurgusal bir oltalama (phishing) e-postası. "KediBank" gerçek bir kurum değildir. -->
+  <rect width="800" height="520" fill="#f4f5f7"/>
+  <rect x="0" y="0" width="800" height="48" fill="#e3e6ea"/>
+  <text x="24" y="30" font-size="16" fill="#555">Gelen Kutusu</text>
+  <text x="776" y="30" font-size="13" fill="#777" text-anchor="end">Bugün 03:12</text>
+
+  <rect x="16" y="56" width="768" height="452" rx="8" fill="#ffffff" stroke="#d9dce1"/>
+
+  <text x="40" y="82" font-size="15" fill="#222" font-weight="600">Kimden: KediBank Güvenlik</text>
+  <text x="262" y="82" font-size="15" fill="#666" textLength="300" lengthAdjust="spacingAndGlyphs">&lt;destek@kedibank-guvenlik.xyz&gt;</text>
+
+  <text x="40" y="122" font-size="15" fill="#222" font-weight="600">Konu:</text>
+  <text x="96" y="122" font-size="15" fill="#c0392b" font-weight="700" textLength="540" lengthAdjust="spacingAndGlyphs">ACİL!!! Hesabınız 24 saat içinde KAPATILACAK</text>
+
+  <line x1="32" y1="145" x2="768" y2="145" stroke="#e5e7eb"/>
+
+  <text x="40" y="186" font-size="16" fill="#222" textLength="180" lengthAdjust="spacingAndGlyphs">Sayın Müşterimiz,</text>
+
+  <text x="40" y="226" font-size="16" fill="#333" textLength="700" lengthAdjust="spacingAndGlyphs">Sistemimizde şüpheli bir işlem tespit edildi. Hesabınızın kapatılmaması için</text>
+  <text x="40" y="256" font-size="16" fill="#333" textLength="700" lengthAdjust="spacingAndGlyphs">bilgilerinizi dogrulamaniz gerekmekdedir. Lütfen asağıdaki baglantıya tıklayınız.</text>
+  <text x="40" y="300" font-size="16" fill="#333" textLength="620" lengthAdjust="spacingAndGlyphs">Şifrenizi, kart numaranızı ve CVV kodunuzu eksiksiz girmeniz gerekmektedir.</text>
+
+  <rect x="40" y="332" width="220" height="46" rx="6" fill="#1f6feb"/>
+  <text x="150" y="361" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">HEMEN DOĞRULA</text>
+  <text x="40" y="404" font-size="13" fill="#888" textLength="330" lengthAdjust="spacingAndGlyphs">http://kedibank.giris-dogrula.ru/login.php</text>
+
+  <text x="40" y="452" font-size="14" fill="#555">Saygılarımızla,</text>
+  <text x="40" y="474" font-size="14" fill="#555">KediBank Müşteri Hizmetleri</text>
+  <text x="760" y="494" font-size="11" fill="#aaa" text-anchor="end">© KediBank A.Ş.</text>
+</svg>

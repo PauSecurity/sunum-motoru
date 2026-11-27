@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaba kuvvet</title>
+  <style>
+    :root { --zemin: #0c1117; --yuzey: #151c25; --cizgi: #263241; --metin: #e6edf3; --soluk: #8b98a8; --vurgu: #3dd6c6; --hata: #ff6b6b; --basari: #4ade80; --uyari: #fbbf24; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; background: var(--zemin); color: var(--metin); font-family: system-ui, 'Segoe UI', Roboto, sans-serif; overflow: hidden; }
+    main { height: 100%; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4vmin; padding: 5vmin 6vmin; }
+    h1 { margin: 0 0 1vmin; font-size: 6vmin; letter-spacing: -0.02em; }
+    .soluk { color: var(--soluk); }
+    .izgara { display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin-top: 3vmin; }
+    .izgara i { aspect-ratio: 1; background: var(--yuzey); border-radius: 2px; transition: background .3s; }
+    .izgara i.d { background: color-mix(in srgb, var(--hata) 70%, transparent); }
+    .izgara i.k { background: var(--basari); box-shadow: 0 0 1.5vmin var(--basari); }
+    .yan { display: flex; flex-direction: column; justify-content: center; gap: 3vmin; }
+    .kasa { font-family: ui-monospace, Consolas, monospace; font-size: 11vmin; letter-spacing: .1em; white-space: nowrap; text-align: center; padding: 2vmin; border: .6vmin solid var(--cizgi); border-radius: 2vmin; }
+    .kasa.acik { border-color: var(--basari); color: var(--basari); }
+    .sayilar { display: grid; grid-template-columns: 1fr 1fr; gap: 2vmin; }
+    .sayi { background: var(--yuzey); border-radius: 1.5vmin; padding: 2vmin; }
+    .sayi b { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 6vmin; color: var(--vurgu); }
+    .etiket { display: inline-block; padding: .6vmin 1.6vmin; border-radius: 99px; border: 1px solid var(--cizgi); font-size: 2.4vmin; }
+    .etiket.uyari { border-color: var(--uyari); color: var(--uyari); }
+    .acan { font-size: 4vmin; color: var(--basari); text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Kasayı kırın</h1>
+      <p class="soluk" id="aciklama">Şifre 000 ile 999 arasında. Telefonundan dene.</p>
+      <div class="izgara" id="izgara"></div>
+    </section>
+    <aside class="yan">
+      <div class="kasa" id="kasa">🔒 ???</div>
+      <p class="acan" id="acan" hidden></p>
+      <div class="sayilar">
+        <div class="sayi"><b id="toplam">0</b>deneme</div>
+        <div class="sayi"><b id="kalan">1000</b>denenmemiş</div>
+      </div>
+      <p>
+        <span class="etiket" id="kilit">Savunma yok</span>
+        <span class="etiket uyari" id="ipucu" hidden></span>
+      </p>
+    </aside>
+  </main>
+
+  <script src="/ders-sdk.js"></script>
+  <script>
+    const izgara = document.getElementById('izgara')
+    const hucreler = Array.from({ length: 1000 }, () => izgara.appendChild(document.createElement('i')))
+    const $ = id => document.getElementById(id)
+
+    function denendiMi(hex, n) {
+      return (parseInt(hex[Math.floor(n / 4)] || '0', 16) >> (n % 4)) & 1
+    }
+
+    ders.degisince(() => {
+      const o = ders.ortak
+      if (!o.denenen) return
+      let sayac = 0
+      hucreler.forEach((h, n) => {
+        const d = denendiMi(o.denenen, n)
+        sayac += d
+        h.className = o.kod && Number(o.kod) === n ? 'k' : d ? 'd' : ''
+      })
+      $('toplam').textContent = o.toplam
+      $('kalan').textContent = 1000 - sayac
+      $('kasa').textContent = o.acan ? `🔓 ${o.kod}` : '🔒 ???'
+      $('kasa').classList.toggle('acik', !!o.acan)
+      $('acan').hidden = !o.acan
+      if (o.acan) {
+        const sn = Math.round((o.bitis - o.basla) / 1000)
+        $('acan').textContent = `${o.acan} açtı · ${o.toplam} denemede, ${sn} saniyede`
+      }
+      $('kilit').textContent = o.kilit ? 'Savunma: 3 yanlışta 10 sn bekleme' : 'Savunma yok'
+      $('ipucu').hidden = !o.ipucu
+      $('ipucu').textContent = o.ipucu || ''
+    })
+  </script>
+</body>
+</html>

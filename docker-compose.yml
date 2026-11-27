@@ -1,0 +1,25 @@
+name: sunum-motor
+
+services:
+  site:
+    build: .
+    env_file: .env
+    environment:
+      NUXT_TUNEL_METRIK: http://tunel:2000
+    volumes:
+      # İçerik imajı yeniden kurmadan değişsin ve web editörü kaydedebilsin diye klasör bağlanır.
+      # Kendi derslerinizi dersler/<ders-id>/ içine koyabilir ya da harici bir ders reposunu
+      # ek satır olarak bağlayabilirsiniz:
+      # - ../benim-dersim:/app/dersler/benim-dersim
+      - ./dersler:/app/dersler
+    ports:
+      # Sadece bu bilgisayardan erişilebilir; dışarıya tünel açar.
+      - "127.0.0.1:3000:3000"
+
+  tunel:
+    image: cloudflare/cloudflared:2026.10.1
+    # Siteye compose ağı içinden "site" adıyla ulaşır. Herkese açık adres
+    # metrik sunucusundaki /quicktunnel ucundan okunur ve panelde gösterilir.
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --url http://site:3000
+    depends_on:
+      - site

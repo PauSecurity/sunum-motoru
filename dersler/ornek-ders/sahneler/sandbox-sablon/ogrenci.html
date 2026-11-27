@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandbox Şablon · Öğrenci</title>
+  <style>
+    :root { --zemin: #0c1117; --yuzey: #151c25; --cizgi: #263241; --metin: #e6edf3; --soluk: #8b98a8; --vurgu: #3dd6c6; --vurgu-uzeri: #04201d; --hata: #ff6b6b; --basari: #4ade80; --uyari: #fbbf24; --mono: ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; min-height: 100%; background: var(--zemin); color: var(--metin); font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    main { max-width: 28rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; display: grid; gap: .9rem; }
+    h1 { margin: 0; font-size: 1.35rem; }
+    p { margin: 0; line-height: 1.45; }
+    .soluk { color: var(--soluk); font-size: .92rem; }
+    .kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 12px; padding: 1rem; display: grid; gap: .75rem; }
+    input { width: 100%; min-height: 3rem; padding: .6rem .85rem; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--zemin); color: var(--metin); font: inherit; font-family: var(--mono); }
+    input:focus { outline: none; border-color: var(--vurgu); }
+    button { min-height: 3rem; border: 0; border-radius: 10px; background: var(--vurgu); color: var(--vurgu-uzeri); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .durum { padding: .8rem .95rem; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey); font-size: .95rem; }
+    .durum.basari { border-color: var(--basari); color: var(--basari); }
+    .durum.hata { border-color: var(--hata); color: #fecaca; }
+    .durum.uyari, .durum.engel { border-color: var(--uyari); color: #fde68a; }
+    .ipucu { padding: .7rem .9rem; border-radius: 10px; border: 1px dashed var(--uyari); color: #fde68a; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <h1 id="baslik">Deney İstasyonu</h1>
+      <p class="soluk" id="gorev">İsteğe göre uyarlanabilen öğrenci ekranı.</p>
+    </div>
+
+    <div class="ipucu" id="ipucu" hidden></div>
+
+    <form id="form" class="kart">
+      <input id="girdi" type="text" placeholder="Yanıtını veya girdini yaz…" autocomplete="off">
+      <button id="gonderBtn" type="submit">Gönder</button>
+    </form>
+
+    <p class="durum" id="durum">Hazır.</p>
+  </main>
+
+  <script src="/ders-sdk.js"></script>
+  <script>
+    const $ = id => document.getElementById(id)
+
+    $('form').addEventListener('submit', e => {
+      e.preventDefault()
+      const deger = $('girdi').value.trim()
+      if (!deger) return
+      ders.gonder({ girdi: deger })
+      $('girdi').value = ''
+    })
+
+    function ciz() {
+      const o = ders.ortak || {}
+      const k = ders.kendi || {}
+      const a = ders.ayar || {}
+
+      $('baslik').textContent = o.baslik || a.baslik || 'Deney İstasyonu'
+      $('gorev').textContent = o.gorev || a.gorev || 'Yanıtını gönder.'
+
+      const acik = o.konteyner?.durum === 'acik'
+      $('girdi').disabled = !acik || !!k.cozdu
+      $('gonderBtn').disabled = !acik || !!k.cozdu
+
+      const ipucuMetni = o.ipucuMetni || a.ipucuMetni || ''
+      $('ipucu').hidden = !(o.ipucuAcik && ipucuMetni)
+      $('ipucu').textContent = ipucuMetni ? `💡 İpucu: ${ipucuMetni}` : ''
+
+      const d = $('durum')
+      if (!acik && !k.sonMesaj) {
+        d.textContent = '⏳ Öğretmenin deney istasyonunu açması bekleniyor…'
+        d.className = 'durum uyari'
+      } else if (k.sonMesaj) {
+        d.textContent = k.sonMesaj.metin
+        d.className = `durum ${k.sonMesaj.tur || ''}`
+      } else {
+        d.textContent = `Deneme: ${k.deneme ?? 0}${o.korumaAcik ? ' · 🛡️ Koruma açık' : ''}`
+        d.className = 'durum'
+      }
+    }
+
+    ders.degisince(ciz)
+    ders.hazir(ciz)
+    if (window.parent === window) ciz()
+  </script>
+</body>
+</html>

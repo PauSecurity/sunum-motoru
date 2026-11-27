@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandbox Şablon · Projeksiyon</title>
+  <style>
+    :root { --zemin: #0c1117; --yuzey: #151c25; --cizgi: #263241; --metin: #e6edf3; --soluk: #8b98a8; --vurgu: #3dd6c6; --hata: #ff6b6b; --basari: #4ade80; --uyari: #fbbf24; --mono: ui-monospace, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; background: var(--zemin); color: var(--metin); font-family: system-ui, 'Segoe UI', Roboto, sans-serif; overflow: hidden; }
+    main { height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 2.5vmin; padding: 4vmin 5vmin; }
+    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 2vmin; }
+    h1 { margin: 0 0 .8vmin; font-size: 4.5vmin; }
+    .soluk { margin: 0; color: var(--soluk); font-size: 2.2vmin; }
+    .rozetler { display: flex; gap: 1vmin; flex-wrap: wrap; }
+    .rozet { padding: .7vmin 1.6vmin; border-radius: 99px; border: 1px solid var(--cizgi); background: var(--yuzey); font-family: var(--mono); font-size: 1.9vmin; font-weight: 700; }
+    .rozet.acik { border-color: var(--basari); color: var(--basari); }
+    .rozet.uyari { border-color: var(--uyari); color: var(--uyari); }
+    .rozet.kapali { border-color: var(--hata); color: var(--hata); }
+    .izgara { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3vmin; min-height: 0; }
+    .kutu { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 2vmin; padding: 3vmin; display: flex; flex-direction: column; gap: 2vmin; min-height: 0; }
+    .sayilar { display: grid; grid-template-columns: 1fr 1fr; gap: 2vmin; }
+    .sayi { background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 1.4vmin; padding: 2.2vmin; }
+    .sayi b { display: block; font-family: var(--mono); font-size: 6vmin; color: var(--vurgu); }
+    .sayi span { font-size: 2vmin; color: var(--soluk); }
+    .ipucu { padding: 1.8vmin 2vmin; border-radius: 1.2vmin; border: 1px solid var(--uyari); background: rgba(251, 191, 36, .1); color: #fde68a; font-size: 2.1vmin; }
+    .loglar { display: grid; gap: 1vmin; overflow: hidden; align-content: start; }
+    .log { display: flex; justify-content: space-between; gap: 1.5vmin; padding: 1.3vmin 1.8vmin; border-radius: 1.1vmin; background: var(--zemin); border: 1px solid var(--cizgi); font-size: 2.1vmin; }
+    .log.basari { border-color: var(--basari); color: var(--basari); }
+    .log.engel { border-color: var(--uyari); color: var(--uyari); }
+    .log.hata { border-color: rgba(255, 107, 107, .45); }
+    .log code { font-family: var(--mono); color: var(--soluk); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1 id="baslik">Deney İstasyonu</h1>
+        <p class="soluk" id="gorev">İsteğe göre uyarlanabilen canlı sahne şablonu.</p>
+      </div>
+      <div class="rozetler">
+        <span class="rozet kapali" id="durumRozet">○ SANDBOX KAPALI</span>
+        <span class="rozet" id="korumaRozet">⚠️ Koruma Kapalı</span>
+      </div>
+    </header>
+
+    <section class="izgara">
+      <div class="kutu">
+        <div class="sayilar">
+          <div class="sayi"><b id="deneme">0</b><span>toplam deneme</span></div>
+          <div class="sayi"><b id="cozen">0</b><span>tamamlayan</span></div>
+        </div>
+        <div class="ipucu" id="ipucu" hidden></div>
+      </div>
+
+      <div class="kutu">
+        <p class="soluk">Canlı Sınıf Akışı</p>
+        <div class="loglar" id="loglar"><p class="soluk">Henüz deneme yok…</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ders-sdk.js"></script>
+  <script>
+    const $ = id => document.getElementById(id)
+
+    function ciz() {
+      const o = ders.ortak || {}
+      const a = ders.ayar || {}
+      $('baslik').textContent = o.baslik || a.baslik || 'Deney İstasyonu'
+      $('gorev').textContent = o.gorev || a.gorev || 'Telefonlardan yanıt bekleniyor.'
+
+      const acik = o.konteyner?.durum === 'acik'
+      $('durumRozet').textContent = acik ? '● SANDBOX AÇIK' : '○ SANDBOX KAPALI'
+      $('durumRozet').className = 'rozet ' + (acik ? 'acik' : 'kapali')
+
+      $('korumaRozet').textContent = o.korumaAcik ? '🛡️ Koruma Açık' : '⚠️ Koruma Kapalı'
+      $('korumaRozet').className = 'rozet ' + (o.korumaAcik ? 'acik' : 'uyari')
+
+      $('deneme').textContent = o.denemeSayisi ?? 0
+      $('cozen').textContent = o.cozenSayisi ?? 0
+
+      const ipucuMetni = o.ipucuMetni || a.ipucuMetni || ''
+      $('ipucu').hidden = !(o.ipucuAcik && ipucuMetni)
+      $('ipucu').textContent = ipucuMetni ? `💡 İpucu: ${ipucuMetni}` : ''
+
+      // GÜVENLİK: Öğrenci adını asla innerHTML içine koyma; textContent kullan!
+      const kutu = $('loglar')
+      const loglar = Array.isArray(o.loglar) ? o.loglar : []
+      if (!loglar.length) {
+        const bos = document.createElement('p')
+        bos.className = 'soluk'
+        bos.textContent = acik ? 'İlk yanıtlar bekleniyor…' : 'Paneldeki 🐳 Sandbox barından ▶ Aç düğmesine basın.'
+        kutu.replaceChildren(bos)
+        return
+      }
+
+      const etiket = { basari: '✓ Çözdü', engel: '🛡️ Engellendi', hata: '✗ Yanlış' }
+      kutu.replaceChildren(...loglar.map(l => {
+        const satir = document.createElement('div')
+        satir.className = `log ${l.durum || ''}`
+        const sol = document.createElement('span')
+        sol.textContent = `${l.ad} — ${etiket[l.durum] || l.durum}`
+        const sag = document.createElement('code')
+        sag.textContent = l.zaman || ''
+        satir.append(sol, sag)
+        return satir
+      }))
+    }
+
+    ders.degisince(ciz)
+    ders.hazir(ciz)
+    if (window.parent === window) ciz()
+
+    // Tıklanınca odak iframe içine kayarsa ok tuşlarını sunuma ilet
+    addEventListener('keydown', e => {
+      if (window.parent === window) return
+      try {
+        window.parent.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, shiftKey: e.shiftKey, repeat: e.repeat, cancelable: true }))
+      } catch {}
+    })
+  </script>
+</body>
+</html>

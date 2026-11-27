@@ -1,0 +1,38 @@
+# ==============================================================================
+# ŞABLON DERS DİZİNİ (MANIFEST)
+# ==============================================================================
+# Bu klasörü (dersler/ornek-ders/) kopyalayıp yeni bir ad vererek istediğiniz
+# konuda ders oluşturabilirsiniz (ör. dersler/veritabani-temelleri/).
+#
+# - İnsanlar için rehber: ../README.md ve ./README.md
+# - Yapay zekâ ajanları için teknik şartname: ../AGENTS.md
+#
+# NOT: YAML'da içinde ": " (iki nokta + boşluk) geçen metinleri çift tırnak
+#      içine alın (veya "|" çok satırlı blok kullanın); aksi halde YAML ayrıştırıcı
+#      hata verir!
+# ==============================================================================
+
+# Dersin öğretmen sayfasında ve tarayıcı sekmesinde görünen adı (zorunlu)
+ad: "Şablon: Örnek Ders (Tüm Türler)"
+
+# Öğretmen sayfasındaki ders kartında görünen kısa açıklama (isteğe bağlı)
+aciklama: "İleride istediğiniz konuda ders hazırlamak için tam şablon: tüm sunum türleri, etkileşimler, not biçimi ve özel sahne kalıpları."
+
+# Öğrenci ekranı davranışı (varsayılan: ayri-ekranlar)
+#   - sunum        : Oda açılmaz, sadece /sun/<id> üzerinden düz sunum yapılır.
+#   - ortak-ekran  : Öğrenciler sadece etkileşimlerde telefon kullanır; normal slaytlarda "Ekrana bak" görür.
+#   - ayri-ekranlar: Slaytlar öğrenci telefonlarına da aynalanır (projeksiyonsuz sınıfta da ders yürür).
+duzen: ayri-ekranlar
+
+# Öğrenciler telefonlarının üst barında kendi puanlarını görsün mü? (varsayılan: false)
+puanGoster: true
+
+# Bölümler iki şekilde verilebilir:
+#   1) Ayrı dosyalar olarak yol listesi (önerilen — Web Editörü de bu yapıyı kullanır):
+#        - bolumler/01-sunum-turleri.yaml
+#   2) Doğrudan burada gömülü { ad, adimlar } nesneleri olarak.
+bolumler:
+  - bolumler/01-sunum-turleri.yaml
+  - bolumler/02-etkilesimler.yaml
+  - bolumler/03-ozel-sahneler.yaml
+  - bolumler/04-kapanis.yaml

@@ -1,0 +1,159 @@
+# 2. Bölüm · Etkileşim Türleri (Şablon)
+# Ders bölümü. Bölüm sırası ve üst bilgi: ../ders.yaml · Ajan rehberi: ../../AGENTS.md
+#
+# İKİ YÜZLÜ TASARIM KURALI:
+# - Yalnızca "ogrenci" yazarsanız (sahne yazmazsanız): Projeksiyon otomatik olarak soruyu ve
+#   canlı sonuç grafiğini/özetini gösterir.
+# - Hem "sahne" hem "ogrenci" yazarsanız: Projeksiyonda slayt/ipucu durur, öğrenciler
+#   telefonunda cevaplar. Panelden "Sonuçlar" aşamasına geçince sonuçlar projeksiyona gelir!
+# - Önemli etkinliklere sabit "id:" verin; böylece adım sırası değişse bile sonuç kayıtları karışmaz.
+ad: Etkileşim Türleri
+
+adimlar:
+  - sahne:
+      tur: bolum
+      baslik: Canlı Sınıf Etkileşimleri
+      sira: 2
+    not: |
+      🎯 SAHNE AMACI: Yerleşik 6 etkileşim türünü (`anket`, `soru`, `acik-uclu`, `kelime-bulutu`, `bayrak`, `isaretle`) göstermek.
+
+  # ----------------------------------------------------------------------------
+  # 1) anket: Doğru/yanlış cevabı olmayan canlı nabız yoklaması.
+  #    coklu: true verirseniz öğrenci birden fazla seçenek işaretleyebilir.
+  # ----------------------------------------------------------------------------
+  - id: sablon-anket-tek
+    ogrenci:
+      tur: anket
+      soru: Bu şablonu hangi alanda ders hazırlamak için kullanacaksın?
+      secenekler:
+        - Siber güvenlik / Ağ
+        - Yazılım / Algoritma
+        - Fen / Matematik / Sosyal
+        - Kurumsal eğitim / Atölye
+    not: |
+      🎯 SAHNE AMACI: Tek yüzlü `anket` örneği (`sahne` yazılmadığı için projeksiyonda soru ve canlı bar grafik otomatik görünür).
+      💡 İPUCU: Çoklu seçim gerekiyorsa `coklu: true` ekleyin.
+
+  # ----------------------------------------------------------------------------
+  # 2) soru (Tek doğru cevap + süre + puan):
+  #    - dogru: 0'dan başlayan indeks (ilk seçenek = 0).
+  #    - sure verilirse hızlı cevaplayan tam puandan yarım puana doğru orantılı puan alır.
+  #    - "dogru" alanı öğrenciye giden WebSocket verisinden otomatik ayıklanır (DevTools güvenli).
+  # ----------------------------------------------------------------------------
+  - id: sablon-soru-tek
+    ogrenci:
+      tur: soru
+      soru: "Hangisi şifrelerde en yüksek güvenliği (entropiyi) sağlar?"
+      secenekler:
+        - DogumTarihi1998
+        - "P@ssw0rd!"
+        - mavi-bulut-kedi-pencere-42
+        - "12345678"
+      dogru: 2
+      sure: 20
+      puan: 100
+    not: |
+      🎯 SAHNE AMACI: Süreli, tek doğru cevaplı soru. Paneldeki aşama çubuğundan `Cevaplanıyor → Sonuçlar → Doğru cevap` sırasıyla yönetilir (kısayol `S` ve `C`).
+
+  # ----------------------------------------------------------------------------
+  # 3) İki yüzlü adım örneği (sahne + ogrenci) VE çoklu doğru cevaplı soru!
+  #    - Projeksiyonda "metin" ipucu görünür; öğrencide çoklu seçimli "soru" açılır.
+  #    - dogru: [0, 2] ve coklu: true ile birden fazla doğru seçenek işaretlenebilir.
+  # ----------------------------------------------------------------------------
+  - id: sablon-soru-coklu
+    sahne:
+      tur: metin
+      baslik: "İki Yüzlü Adım Örneği (sahne + ogrenci)"
+      metin: |
+        Bu adımda projeksiyonda bu **bilgi notu**, öğrenci telefonunda ise **çoklu seçimli soru** görünür!
+
+        **İpucu:** Birden fazla doğru seçenek (`dogru: [0, 2]`) seçilmelidir; aksi halde tam doğru sayılmaz.
+    ogrenci:
+      tur: soru
+      soru: "Platformda yanıtların proje üzerinde doğru kabul edilebilmesi için HANGİ İKİSİ doğrudur?"
+      secenekler:
+        - "dogru alanı 0'dan başlar (ilk seçenek 0'dır)"
+        - "Doğru cevap öğrenci tarayıcısına da gönderilir"
+        - "YAML metninde ': ' geçiyorsa tırnak kullanılmalıdır"
+        - "Her değişiklikte Docker imajı baştan derlenmelidir"
+      dogru:
+        - 0
+        - 2
+      coklu: true
+      sure: 25
+      puan: 120
+    not: |
+      🎯 SAHNE AMACI: Hem `sahne` hem `ogrenci` yüzünü ayırma desenini ve `coklu: true` + `dogru: [0, 2]` çoklu soru tipini göstermek.
+      📌 PANEL İPUCU: Öğretmen panelinden `Sonuçlar` aşamasına bastığınızda projeksiyon bu ipucu slaytından çıkıp canlı grafiğe geçer!
+
+  # ----------------------------------------------------------------------------
+  # 4) acik-uclu: Kısa cümle toplama (anonim).
+  #    uzunluk: en fazla karakter (1..2000, varsayılan 280).
+  # ----------------------------------------------------------------------------
+  - id: sablon-acik-uclu
+    sahne:
+      tur: soru-metni
+      metin: |-
+        Öğrencinin kendi cümlesiyle
+        düşünmesini iste!
+    ogrenci:
+      tur: acik-uclu
+      soru: "Bugünkü dersinde öğrencilere soracağın ilk merak uyandırıcı soru ne olurdu?"
+      uzunluk: 200
+    not: |
+      🎯 SAHNE AMACI: Açık uçlu soru. Öğretmen panelindeki cevap listesinden beğendiğiniz cevapların üzerine tıklayarak seçin, ardından `Sonuçlar` aşamasına geçip anonim olarak projeksiyona yansıtın!
+
+  # ----------------------------------------------------------------------------
+  # 5) kelime-bulutu: Kişi başı 1..10 kelime (varsayılan 3).
+  # ----------------------------------------------------------------------------
+  - id: sablon-kelime-bulutu
+    ogrenci:
+      tur: kelime-bulutu
+      soru: "İyi bir dersi anlatan 3 kelime yaz"
+      enFazla: 3
+    not: |
+      🎯 SAHNE AMACI: Kelime bulutu (`kelime-bulutu`), doğası gereği ilk açıldığında sonuçları canlı göstermeye ayarlıdır (`varsayilanSonucGoster: true`).
+
+  # ----------------------------------------------------------------------------
+  # 6) bayrak: CTF / kısa doğru metin avı.
+  #    - cevap: tek metin ya da kabul edilen alternatifler listesi [a, b].
+  #    - buyukKucuk: true yapılmazsa büyük/küçük harf duyarsız (Türkçe locale) eşleşir.
+  #    - 1.5 saniyede bir deneme sınırı vardır; ilk çözen tam puan, sonrakiler azalan (%50 taban).
+  # ----------------------------------------------------------------------------
+  - id: sablon-bayrak
+    ogrenci:
+      tur: bayrak
+      soru: "Bu Base64 metnini çöz: c2lmcmUxMjM="
+      bicim: düz metin
+      ipucu: "Base64 şifreleme değil, metin kodlamasıdır (`atob('c2lmcmUxMjM=')`)."
+      cevap:
+        - sifre123
+        - sifre 123
+      buyukKucuk: false
+      puan: 60
+    not: |
+      🎯 SAHNE AMACI: `bayrak` türü hem siber güvenlik CTF bayrakları hem de matematik/kod sonucu sormak için idealdir. `cevap` birden fazla yazımı kabul edecek şekilde liste olabilir ve öğrenciye asla gitmez.
+
+  # ----------------------------------------------------------------------------
+  # 7) isaretle: Görsel üzerinde koordinat/bölge işaretleme (yüzde 0..100).
+  #    - x, y: sol üst köşe yüzdesi | gen, yuk: genişlik ve yükseklik yüzdesi.
+  #    - enFazla: öğrencinin bırakabileceği azami pin sayısı (varsayılan: bölge sayısı + 3).
+  #    - Puan = max(0, (bulunan - 0.5 * yanlış) / toplam) * puan.
+  # ----------------------------------------------------------------------------
+  - id: sablon-isaretle
+    ogrenci:
+      tur: isaretle
+      gorsel: medya/oltalama-epostasi.svg
+      soru: Bu e-postadaki 6 şüpheli noktayı işaretle
+      puan: 60
+      enFazla: 9
+      bolgeler:
+        - { x: 32.25, y: 12.3, gen: 38.5, yuk: 5, aciklama: "Gönderen adresi bankanın gerçek alan adı değil (.xyz)" }
+        - { x: 11.5, y: 20, gen: 68.5, yuk: 5, aciklama: "Aciliyet ve korku dili (24 saat, büyük harf, ünlemler)" }
+        - { x: 4.5, y: 32.3, gen: 23.5, yuk: 5, aciklama: "Kişisel ad yerine genel hitap" }
+        - { x: 4.5, y: 45.8, gen: 88.5, yuk: 5, aciklama: "Yazım hataları (dogrulamaniz, gerekmekdedir)" }
+        - { x: 4.5, y: 54.2, gen: 78.5, yuk: 5, aciklama: "Banka asla şifre, kart numarası ve CVV istemez" }
+        - { x: 4.5, y: 63.1, gen: 42.5, yuk: 16.2, aciklama: "Bağlantı başka bir alan adına (.ru) gidiyor" }
+    not: |
+      🎯 SAHNE AMACI: Görsel üstü tespit etkinliği (`isaretle`). Anatomi resmi, harita, devre şeması, arayüz hatası veya oltalama e-postası gibi her görselle çalışır!
+      💡 KOORDİNAT HESABI: Piksel değerini görselin toplam genişlik/yüksekliğine bölüp 100 ile çarpın. Cevabı açınca (`C` veya Doğru cevap) tüm bölgeler ve `aciklama` kutuları görünür.

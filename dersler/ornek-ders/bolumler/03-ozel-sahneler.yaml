@@ -1,0 +1,110 @@
+# 3. Bölüm · Özel Sahneler (Şablon ve Kalıplar)
+# Ders bölümü. Bölüm sırası ve üst bilgi: ../ders.yaml · Ajan rehberi: ../../AGENTS.md
+#
+# ÖZEL SAHNE NE ZAMAN YAZILIR?
+# Hazır türler yetmediğinde (simülasyon, canlı terminal, oyun, harita, etkileşimli deney)
+# ders klasörü içinde "sahneler/<klasor-adi>/" altında saf HTML/CSS/JS (+ isteğe bağlı
+# sunucu.mjs) yazılır. Platform kodu değiştirilmez!
+ad: Özel Sahneler
+
+adimlar:
+  - sahne:
+      tur: bolum
+      baslik: Özel Sahneler (HTML/JS + Sunucu)
+      sira: 3
+    not: |
+      🎯 SAHNE AMACI: Sıfırdan özel sahne geliştirmenin 3 ana mimari kalıbını göstermek.
+
+  - sahne:
+      tur: kartlar
+      baslik: Özel Sahne Geliştirmede 3 Mimari Kalıp
+      alt: "İhtiyaca göre sunucusuz, sunuculu veya sandbox barlı tek klasör seçin"
+      kartlar:
+        - etiket: "1. SUNUCUSUZ (SADECE HTML/JS)"
+          baslik: Görsel Anlatım veya İstemci Yayını
+          metin: "`sunucu.mjs` yoksa `ders.ortakYaz` (öğretmen) ve `ogrenciYayini: true` ise `ders.gonder` ile mesajlaşır. Puan verilecekse `puan: 30` ile üst sınır konur."
+          renk: bilgi
+        - etiket: "2. SUNUCULU (sunucu.mjs)"
+          baslik: Anti-Hile · Oyun ve Yarışmalar
+          metin: "Gizli cevaplar ve puan mantığı **`ctx.gizli`** içinde kalır (öğrenci DevTools'tan göremez). Örnek: `sahneler/kaba-kuvvet/`."
+          renk: savunma
+        - etiket: "3. SANDBOX BARLI & PARAMETRELİ"
+          baslik: "🐳 Sandbox + YAML Ayarı"
+          metin: "`ctx.ortak.konteyner` tanımlandığında panelde **Aç / Restart / Kapat** çubuğu otomatik çıkar! `ayar` ve `gizli` ile aynı sahne farklı konularda yeniden kullanılır."
+          kod: "ayar: { konu: 'Sizin Konunuz', hedef: '...' }"
+          renk: kural
+        - etiket: "4. ◆ DİYAGRAM KATMANI (harita)"
+          baslik: Üst Çubukta Kalıcı Büyük Resim
+          metin: "Klasörde `sahneler/harita/index.html` varsa panelde **◆ Diyagram** düğmesi otomatik çıkar; dersin ortasında büyük resmi açıp kapatabilirsiniz."
+          renk: vaka
+    not: |
+      🎯 SAHNE AMACI: Özel sahne tasarlarken hangi kalıbın seçileceğini özetlemek. Ayrıntılı SDK ve `sunucu.mjs` API'si `dersler/AGENTS.md` içindedir.
+
+  # ----------------------------------------------------------------------------
+  # Örnek 1: Çok oyunculu yarışma (sahneler/kaba-kuvvet/)
+  # - Aynı özel sahne hem "sahne" hem "ogrenci"de ise ayar/gizli/panel/puan
+  #   sadece "sahne" altına (bir kez) yazılır; yükleyici ikisini birleştirir.
+  # ----------------------------------------------------------------------------
+  - id: sablon-kaba-kuvvet
+    sahne:
+      tur: ozel
+      ad: kaba-kuvvet
+      ayar:
+        puan: 30
+      panel:
+        - { ad: Yeni şifre, komut: yeni }
+        - { ad: "Savunma: deneme sınırı", komut: kilit }
+        - { ad: İpucu ver, komut: ipucu }
+    ogrenci:
+      tur: ozel
+      ad: kaba-kuvvet
+    not: |
+      💻 CANLI ETKİNLİK (kaba-kuvvet): Sunucu taraflı 3 haneli kasa kırılma yarışması!
+      1) Önce savunmasız deneyin: sınıftan gelen tüm denemeler canlı olarak 1000 hücrelik ızgarada kırmızı yanar.
+      2) Sonra "Yeni şifre" + "Savunma: deneme sınırı" butonlarına basıp 3 yanlışta 10 sn beklemenin Brute Force saldırısını nasıl durdurduğunu gösterin.
+
+  # ----------------------------------------------------------------------------
+  # Örnek 2: Evrensel Sandbox & Parametreli Şablon (sahneler/sandbox-sablon/)
+  # - Yeni bir özel sahne yaparken bu klasörü kopyalayabilirsiniz!
+  # - "ayar" ile görünen metni, "gizli" ile gizli anahtarı YAML'dan besler.
+  # - "ctx.ortak.konteyner" sayesinde öğretmen panelinde "🐳 Sandbox" aç/kapat
+  #   çubuğu otomatik belirir!
+  # ----------------------------------------------------------------------------
+  - id: sablon-sandbox
+    sahne:
+      tur: ozel
+      ad: sandbox-sablon
+      ayar:
+        baslik: "Deney İstasyonu · Parametreli Şablon"
+        gorev: "İsteğe göre uyarlanabilen görev açıklaması: hedef anahtarı test et, sonra korumayı aç!"
+        ipucuMetni: "Anahtar 4 karakterli küçük harftir."
+      gizli:
+        cevap: "kale"
+        puan: 50
+      panel:
+        - { ad: "🛡️ Korumayı Aç / Kapat", komut: koruma }
+        - { ad: "💡 İpucu Göster / Gizle", komut: ipucu }
+        - { ad: "↺ Sıfırla", komut: sifirla }
+    ogrenci:
+      tur: ozel
+      ad: sandbox-sablon
+    not: |
+      💻 ŞABLON ÖZEL SAHNE (sandbox-sablon): Yeni sahneler için kopyala-başla iskeleti!
+      • Panelin üstündeki **🐳 Sandbox** kutusundan "▶ Aç (Herkese Erişim Ver)" düğmesine basın; aksi halde öğrenciler erişemez (simülasyon güvenliği).
+      • `ayar` ve `gizli` alanları doğrudan YAML'dan geldiği için `sandbox-sablon` kodunu değiştirmeden farklı adımlarda bambaşka sorular/senaryolarla kullanabilirsiniz!
+
+  # ----------------------------------------------------------------------------
+  # Örnek 3: Büyük Resim / Yol Haritası Diyagramı (sahneler/harita/)
+  # - Üst bardaki "◆ Diyagram" ile her an açılabilir; ayrıca slayt içinde de kullanılabilir.
+  # - ayar.odak ile diyagramın sadece ilgili parçasını vurgulayabilirsiniz!
+  # ----------------------------------------------------------------------------
+  - id: sablon-harita
+    sahne:
+      tur: ozel
+      ad: harita
+      ayar:
+        odak: "b3"
+        baslik: "ŞABLON DERS HARİTASI"
+        alt: "📍 Şu an 3. Bölümdeyiz: Özel Sahneler"
+    not: |
+      🎯 SAHNE AMACI: `sahneler/harita/` sahnesinin hem üst çubuktan (`◆ Diyagram`) hem de doğrudan slayt içinde `ayar.odak` ile nasıl kullanıldığını göstermek.

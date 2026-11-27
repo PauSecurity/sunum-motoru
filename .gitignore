@@ -1,0 +1,41 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+
+# Ortam değişkenleri (gizli şifreler asla Git'e girmez)
+.env
+.env.*
+!.env.example
+
+# Loglar, paket önbellekleri ve geçici dosyalar
+*.log
+npm-debug.log*
+.npm-cache/
+.gecici/
+
+# IDE, yapay zekâ aracı ve işletim sistemi dosyaları
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ==============================================================================
+# TAK-ÇALIŞTIR DERS MİMARİSİ (SEÇENEK 2)
+# Bu repo yalnızca platform motoru + örnek şablonu barındırır.
+# Her eğitmen kendi dersini dersler/<ders-id>/ altına koyar (veya ayrı bir ders
+# reposundan klonlar); böylece motor reposu medya/derslerle şişmez ve git pull
+# sırasında çakışma yaşanmaz.
+# ==============================================================================
+dersler/*
+!dersler/README.md
+!dersler/AGENTS.md
+!dersler/ornek-ders/
+!dersler/_memeler/
+dersler/_memeler/*
+!dersler/_memeler/.gitkeep

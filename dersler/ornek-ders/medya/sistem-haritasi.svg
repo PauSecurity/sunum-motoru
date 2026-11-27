@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1922"/>
+      <stop offset="100%" stop-color="#0a0f15"/>
+    </linearGradient>
+    <marker id="ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3dd6c6"/>
+    </marker>
+  </defs>
+  <rect width="960" height="360" rx="18" fill="url(#bg)" stroke="#263241" stroke-width="2"/>
+  <text x="480" y="46" text-anchor="middle" fill="#e6edf3" font-size="22" font-weight="800" letter-spacing="1">YIĞILIMLI DERS TASARIM AKIŞI</text>
+  <text x="480" y="72" text-anchor="middle" fill="#8b98a8" font-size="14">Önce merak uyandır → terimleri tanıt → senaryoyu kur → canlı uygulat</text>
+
+  <!-- Kutu 1 -->
+  <rect x="44" y="110" width="248" height="196" rx="14" fill="#151c25" stroke="#818cf8" stroke-width="2"/>
+  <text x="64" y="142" fill="#818cf8" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">1. ADIM · KAVRAMLAR</text>
+  <text x="64" y="172" fill="#ffffff" font-size="20" font-weight="750">📘 Terim &amp; Temel</text>
+  <text x="64" y="204" fill="#cbd5e1" font-size="14">tur: liste (açılır kartlar)</text>
+  <text x="64" y="226" fill="#cbd5e1" font-size="14">tur: metin (Markdown)</text>
+  <text x="64" y="266" fill="#8b98a8" font-size="13">Arkasında bilinmeyen terim</text>
+  <text x="64" y="284" fill="#8b98a8" font-size="13">bırakmadan zemin kur.</text>
+
+  <line x1="300" y1="208" x2="348" y2="208" stroke="#3dd6c6" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#ok)"/>
+
+  <!-- Kutu 2 -->
+  <rect x="356" y="110" width="248" height="196" rx="14" fill="#151c25" stroke="#fbbf24" stroke-width="2"/>
+  <text x="376" y="142" fill="#fbbf24" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">2. ADIM · SENARYO &amp; VAKA</text>
+  <text x="376" y="172" fill="#ffffff" font-size="20" font-weight="750">🧭 Akış &amp; Karşılaştırma</text>
+  <text x="376" y="204" fill="#cbd5e1" font-size="14">tur: akis (adım adım süreç)</text>
+  <text x="376" y="226" fill="#cbd5e1" font-size="14">tur: kartlar (vaka / analiz)</text>
+  <text x="376" y="266" fill="#8b98a8" font-size="13">Sebep-sonuç ilişkisini ve</text>
+  <text x="376" y="284" fill="#8b98a8" font-size="13">gerçek örnekleri bağla.</text>
+
+  <line x1="612" y1="208" x2="660" y2="208" stroke="#3dd6c6" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#ok)"/>
+
+  <!-- Kutu 3 -->
+  <rect x="668" y="110" width="248" height="196" rx="14" fill="#151c25" stroke="#4ade80" stroke-width="2"/>
+  <text x="688" y="142" fill="#4ade80" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">3. ADIM · ETKİLEŞİM</text>
+  <text x="688" y="172" fill="#ffffff" font-size="20" font-weight="750">⚡ Ölç &amp; Deneyimle</text>
+  <text x="688" y="204" fill="#cbd5e1" font-size="14">tur: soru / anket / bayrak</text>
+  <text x="688" y="226" fill="#cbd5e1" font-size="14">tur: ozel (canlı sandbox)</text>
+  <text x="688" y="266" fill="#8b98a8" font-size="13">Sınıfın kendi eliyle deneyip</text>
+  <text x="688" y="284" fill="#8b98a8" font-size="13">pekiştirmesini sağla.</text>
+</svg>

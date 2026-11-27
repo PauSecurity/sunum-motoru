@@ -1,0 +1,44 @@
+# 4. Bölüm · Kapanış ve Taslak Yönetimi (Şablon)
+# Ders bölümü. Bölüm sırası ve üst bilgi: ../ders.yaml · Ajan rehberi: ../../AGENTS.md
+ad: Kapanış
+
+adimlar:
+  # ----------------------------------------------------------------------------
+  # siralama: Sınıftaki puan tablosunu (en yüksekten düşüğe) gösterir.
+  # adet: Kaç öğrenci gösterilsin (1..50, varsayılan 10).
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: siralama
+      baslik: Günün En İyileri
+      adet: 10
+    not: |
+      🎯 SAHNE AMACI: Etkileşimlerde puan (`puan:`) verildiyse dersin sonunda liderlik tablosunu yansıtmak. Öğrenciler sıralamayı kendi telefonlarında da görür (`ayri-ekranlar` modunda veya `siralama` adımında).
+
+  - sahne:
+      tur: kapak
+      baslik: Sıra Sende!
+      alt: "Yeni ders oluşturmak için dersler/ornek-ders klasörünü kopyala"
+    not: |
+      🎯 SAHNE AMACI: Kapanış ve soru-cevap slaytı. Panelin sağ üstündeki `⋯` menüsünden "Sonuçları indir" diyerek oturum raporunu JSON olarak kaydedebilirsiniz.
+
+  # ----------------------------------------------------------------------------
+  # pasif: true ÖRNEĞİ (TASLAK / YEDEK ADIM):
+  # "pasif: true" eklenen adımlar dosyada durur ama derste YAYINLANMAZ ve
+  # slaytlara dahil edilmez! Web Editöründeki "Gizle" düğmesi bu alanı ekler.
+  # Aynı zamanda tur: video ve tur: iframe şemasının sözdizimini gösterir:
+  # ----------------------------------------------------------------------------
+  - pasif: true
+    sahne:
+      tur: video
+      src: medya/ornek-video.mp4
+      baslik: Taslak Video Slaytı
+      otomatik: false
+      sessiz: false
+      dongu: false
+    not: "Bu adım pasif: true olduğu için canlı derste atlanır."
+
+  - pasif: true
+    sahne:
+      tur: iframe
+      src: "https://example.com"
+    not: "Harici etkileşimli site gömmek için tur: iframe kullanılır (pasif: true ile gizli tutulmuştur)."

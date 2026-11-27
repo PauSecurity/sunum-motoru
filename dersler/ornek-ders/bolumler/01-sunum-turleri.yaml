@@ -1,0 +1,206 @@
+# 1. Bölüm · Sunum Türleri (Şablon)
+# Ders bölümü. Bölüm sırası ve üst bilgi: ../ders.yaml · Ajan rehberi: ../../AGENTS.md
+#
+# BU BÖLÜM NE GÖSTERİR?
+# Platformun etkileşimsiz 14 sunum türünün tamamını ve öğretmen panelindeki
+# zengin "not:" biçimlendirme kurallarını örnekler.
+ad: Sunum Türleri
+
+adimlar:
+  # ----------------------------------------------------------------------------
+  # 1) kapak: Dersin veya kapanışın büyük açılış slaytı (ortalı, gradyan başlık).
+  #    Alanlar: tur: kapak | baslik (zorunlu) | alt (isteğe bağlı)
+  # ----------------------------------------------------------------------------
+  - id: sablon-kapak
+    sahne:
+      tur: kapak
+      baslik: Yeni Ders Şablonu
+      alt: Tüm sunum ve etkileşim türleri tek dosyada
+    not: |
+      🎯 SAHNE AMACI: Her adımın altında bunun gibi bir "not:" alanı yazabilirsiniz. Öğretmen paneli özel simgeleri otomatik renklendirir!
+      🗣️ ANLATIM (Doğrudan sınıfa okuyabileceğiniz konuşma metni):
+      "Hoş geldiniz! Bu şablon dersi kendi konunuza (yazılım, siber güvenlik, tarih, fen veya şirket eğitimi) göre kopyalayıp dakikalar içinde özelleştirebilirsiniz."
+      🌍 GERÇEK DÜNYA VAKASI: "🌍" ile başlayan satırlar panelde altın renkli Vaka başlığına dönüşür.
+      💡 EKSTRA İPUCU: "💡", "🧠", "🔥", "⚠️" ile başlayan satırlar sarı ipucu kutusu olur; satır içinde **kalın** ve `kod` biçimlendirmesi de çalışır!
+      📌 ETKİNLİK YÖNETİMİ: "📌", "🐧", "💻", "🕵️" ile başlayan satırlar mor etkinlik kutusu olur.
+
+  # ----------------------------------------------------------------------------
+  # 2) baslik: Tek fikir veya ara geçiş slaytı.
+  #    Alanlar: tur: baslik | baslik (zorunlu) | alt (isteğe bağlı)
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: baslik
+      baslik: Konu Başlığı ve Tek Cümlelik Özet
+      alt: "Tek bir büyük fikir vermek için 'baslik' türünü kullanın; alt satır vurgu rengindedir"
+    not: |
+      🎯 SAHNE AMACI: Öğrencilerin odağını tek bir cümlede toplamak. Ekrana yığma metin koymak yerine detayları "not:" içinde anlatmak sunumu akıcı tutar.
+
+  # ----------------------------------------------------------------------------
+  # 3) bolum: Yeni bir ana bölüme veya modele geçiş kapağı.
+  #    Alanlar: tur: bolum | baslik (zorunlu) | sira (isteğe bağlı tam sayı: 01, 02...)
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: bolum
+      baslik: "İçerik Sunum Kalıpları"
+      sira: 1
+    not: |
+      🎯 SAHNE AMACI: Bölüm kapağı (`sira` verilirse büyük "01" numarası gösterir). Büyük bir modüle başlarken nefes alma noktasıdır.
+
+  # ----------------------------------------------------------------------------
+  # 4) liste: Kavram / terim tanıtımı.
+  #    - Maddeler sadece string ise: düz numaralı kartlar halinde listelenir.
+  #    - En az bir madde { baslik, metin } nesnesiyse: TIKLANINCA AÇILAN akordeon olur!
+  #    - 5 ve üzeri maddede projeksiyon otomatik olarak 2 sütuna geçer.
+  #    - Hem baslik hem metin içinde **kalın** ve `kod` kullanılabilir.
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: liste
+      baslik: Kavram ve Terim Listesi (Tıklayarak Aç!)
+      maddeler:
+        - baslik: 📘 Ne Zaman Kullanılır?
+          metin: Bir konuya geçmeden önce arkasında **bilinmeyen terim bırakmamak** için! Maddeler tıklanana kadar özet başlık gösterir, sahnede açılır.
+        - baslik: 🖱️ Düz Madde vs. Açılır Madde
+          metin: "Sadece tek cümlelik liste gerekiyorsa `maddeler: [A, B, C]` yazın. Detay gerekiyorsa `{ baslik, metin }` biçimini kullanın."
+        - baslik: 📐 Otomatik 2 Sütun Düzeni
+          metin: Bu slaytta **6 madde** var; sistem `> 4` madde gördüğünde projeksiyonda otomatik **2 sütun** yerleşimine geçer!
+        - baslik: ✨ Satır İçi Biçimlendirme
+          metin: "Madde başlıklarında ve metinlerinde **kalın** vurgu ve `kod` parçaları kullanabilirsiniz (satır içi biçimlendirme)."
+        - baslik: ⚖️ Altın Kural · Kısa Tut
+          metin: Her slaytta **3–6 madde** idealdir. Çok madde varsa iki slayta bölmek, otomatik küçülmeyi (`--olcek`) engeller.
+        - baslik: 🔗 Ders Tasarımı İpucu
+          metin: Bir sonraki slaytta (`akis` veya `etkinlik`) geçecek her teknik terimi mutlaka önce burada tanıtın.
+    not: |
+      🎯 SAHNE AMACI: `tur: liste` türünün etkileşimli (tıklanıp açılan) biçimini göstermek.
+      🗣️ ANLATIM:
+      1) Sahnede maddelerin üzerine sırayla tıklayarak altındaki açıklamaları açabilirsiniz.
+      2) Kısa maddeler için `maddeler: ["Madde 1", "Madde 2"]` şeklinde düz metin de verilebilir.
+
+  # ----------------------------------------------------------------------------
+  # 5) akis: Süreç, hikâye, zaman çizelgesi veya adım adım mekanizma anlatımı.
+  #    Alanlar: tur: akis | baslik | alt? | ozet? | adimlar[] | altNot?
+  #    adimlar[i]: { baslik, metin?, etiket?, vurgu?: normal|saldiri|savunma|uyari }
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: akis
+      baslik: "Anlatım Akışı (tur: akis) · Adım Adım Süreç"
+      alt: "Her kartın üstündeki 'vurgu' rengi adımın anlamını görselleştirir"
+      ozet: "Üstteki bu kutu (`ozet`) **ana problemi veya hikâye girişini** tek cümlede özetler. Alttaki kartlar sırayla akar (en fazla 4 kart ideal)."
+      adimlar:
+        - etiket: "1. NORMAL DURUM"
+          baslik: "📘 normal (Varsayılan Vurgu)"
+          metin: "Standart süreç adımı, başlangıç durumu veya temel tanım için **`vurgu: normal`** kullanılır."
+          vurgu: normal
+        - etiket: "2. KRİTİK EŞİK"
+          baslik: "⚠️ uyari (Dikkat / Dönüm Noktası)"
+          metin: "Hata noktası, darboğaz veya karar anı için **`vurgu: uyari`** sarı vurgusu verilir."
+          vurgu: uyari
+        - etiket: "3. RİSK / SORUN"
+          baslik: "🗡️ saldiri (Problem / Çöküş)"
+          metin: "Saldırı adımı, olumsuz sonuç veya sistem hatası için **`vurgu: saldiri`** kırmızı vurgusu kullanılır."
+          vurgu: saldiri
+        - etiket: "4. ÇÖZÜM"
+          baslik: "🛡️ savunma (İyileştirme / Sonuç)"
+          metin: "Çözüm, önlem veya başarı durumu için **`vurgu: savunma`** yeşil vurgusu tercih edilir."
+          vurgu: savunma
+      altNot: "💡 **altNot Kutusu:** Slaytın en altında akılda kalıcı **tek cümlelik çıkarımı** vurgular!"
+    not: |
+      🎯 SAHNE AMACI: Neden-sonuç ilişkisi, protokol el sıkışması, tarihsel akış veya algoritma adımlarını `akis` ile anlatmak.
+      💡 TASARIM NOTU: Kart sayısı `1` veya `3` ise tek satırda dizilir; `2` veya `4` ise 2 sütunlu ızgara oluşur.
+
+  # ----------------------------------------------------------------------------
+  # 6) kartlar: Karşılaştırma, teknik analiz, gerçek vaka veya kod örneği kartları.
+  #    Alanlar: tur: kartlar | baslik | alt? | kartlar[] | altNot?
+  #    kartlar[i]: { etiket?, baslik, metin, kod?, renk?: bilgi|saldiri|savunma|vaka|kural }
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: kartlar
+      baslik: "Bilgi Kartları (tur: kartlar) · Analiz, Kod ve Vaka"
+      alt: "5 farklı kart rengi (bilgi, saldiri, savunma, vaka, kural) ve yerleşik kod bloğu desteği"
+      kartlar:
+        - etiket: "📘 BİLGİ (renk: bilgi)"
+          baslik: Kavram ve Kod Bloğu
+          metin: "Her kartın altına `kod:` alanı ekleyerek **monospaced kod/komut/formül** gösterebilirsiniz:"
+          kod: |-
+            # Örnek komut veya formül kutusu
+            curl -I https://ornek.local/api
+          renk: bilgi
+        - etiket: "🗡️ RİSK (renk: saldiri)"
+          baslik: Hata veya Saldırı Senaryosu
+          metin: "Kırmızı vurgu; **riskleri, yanlış kullanımları** veya saldırı vektörlerini ayırır."
+          renk: saldiri
+        - etiket: "🛡️ ÇÖZÜM (renk: savunma)"
+          baslik: Doğru Yaklaşım ve Savunma
+          metin: "Yeşil vurgu; **en iyi pratikleri** ve çözüm hamlesini öne çıkarır."
+          renk: savunma
+        - etiket: "🌍 VAKA · 👑 KURAL"
+          baslik: "vaka (Mor) ve kural (Altın)"
+          metin: "Gerçek olaylar için **`renk: vaka`** (mor), altın kurallar için **`renk: kural`** (sarı) kullanılabilir."
+          renk: vaka
+      altNot: "📌 **İpucu:** Kartlarda 2, 3 veya 4 kart en okunaklı yerleşimi verir; **altNot** isteğe bağlıdır."
+    not: |
+      🎯 SAHNE AMACI: `tur: kartlar` ile hem kavram karşılaştırması hem kod parçası hem de gerçek dünya vakalarının nasıl sunulduğunu göstermek.
+
+  # ----------------------------------------------------------------------------
+  # 7) metin: Tam Markdown slaytı (listeler, başlıklar, kod blokları, görseller).
+  #    Alanlar: tur: metin | baslik? | metin (zorunlu)
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: metin
+      baslik: "Serbest Markdown Slaytı (tur: metin)"
+      metin: |
+        Uzun kod blokları, alıntılar veya metin içine gömülü diyagramlar için idealdir: **kalın**, *italik*, `satır içi kod` desteklenir.
+
+        ```python
+        # Kod bloğu örneği (her dilde kullanılabilir)
+        def merhaba(sinif):
+            return f"Hoş geldin {sinif}!"
+        ```
+
+        Göreli görsel yolları (`![](medya/...)`) otomatik olarak ders klasörüne bağlanır:
+
+        ![Ders akış şeması](medya/sistem-haritasi.svg)
+    not: |
+      🎯 SAHNE AMACI: `tur: metin` içinde hem tam Markdown hem de `medya/` klasöründen göreli görsel gömme örneğini göstermek.
+
+  # ----------------------------------------------------------------------------
+  # 8) soru-metni: Tam ekranda büyük, ortalı, çok satırlı vurgu/soru cümlesi.
+  #    Alanlar: tur: soru-metni | metin (zorunlu, "\n" ile satır bölünür)
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: soru-metni
+      metin: |-
+        Tek bir büyük soru
+        sınıfın dikkatini toplar
+    not: |
+      🎯 SAHNE AMACI: Tartışma başlatırken veya bir sonraki etkileşimli etkinliğe geçerken `soru-metni` kullanın. Çok satırlı yazmak için YAML'da `|-` bloğu çok temizdir.
+
+  # ----------------------------------------------------------------------------
+  # 9) gorsel: Tam ekran görsel slaytı (SVG, PNG, JPG, WEBP).
+  #    Ayrıca platformda aynı biçimde çalışan video ve iframe türleri:
+  #      { tur: video, src: medya/klip.mp4, baslik: ..., otomatik: true, sessiz: false, dongu: false }
+  #      { tur: iframe, src: https://example.com }
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: gorsel
+      src: medya/sistem-haritasi.svg
+      baslik: "Tam Ekran Görsel (tur: gorsel)"
+    not: |
+      🎯 SAHNE AMACI: Görselleri tam ekran (`object-fit: contain`) göstermek. Video için `tur: video` (`otomatik`, `sessiz`, `dongu`), dış site için `tur: iframe` kullanabilirsiniz (taslak örneği 4. bölümdeki pasif adımda var).
+
+  # ----------------------------------------------------------------------------
+  # 10) ekrana-bak: Telefonları geçici olarak tahtaya odaklamak için.
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: ekrana-bak
+      metin: Şimdi telefonları bırakıp tahtaya bakalım
+    not: |
+      🎯 SAHNE AMACI: Sözel anlatım veya tahta çizimi yaparken öğrenci dikkatini ekrana çekmek (`ayri-ekranlar` düzeninde bile telefonda büyük göz ikonu çıkar).
+
+  # ----------------------------------------------------------------------------
+  # 11) bolumler: Dersin bölümlerini tıklanabilir kartlar halinde gösterir.
+  # ----------------------------------------------------------------------------
+  - sahne:
+      tur: bolumler
+      baslik: Yol Haritası (Tıklanınca Bölüme Gider)
+    not: |
+      🎯 SAHNE AMACI: İlk bölümü atlayarak 2. bölümden itibaren tüm bölümleri kart olarak gösterir; sunumda bir karta tıklayınca doğrudan o bölümün ilk adımına zıplar!

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaba kuvvet</title>
+  <style>
+    :root { --zemin: #0c1117; --yuzey: #151c25; --cizgi: #263241; --metin: #e6edf3; --soluk: #8b98a8; --vurgu: #3dd6c6; --hata: #ff6b6b; --basari: #4ade80; --uyari: #fbbf24; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; min-height: 100%; background: var(--zemin); color: var(--metin); font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+    main { max-width: 26rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; display: grid; gap: 1rem; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    p { margin: 0; }
+    .soluk { color: var(--soluk); }
+    .ekran { font-family: ui-monospace, Consolas, monospace; font-size: 3.5rem; text-align: center; letter-spacing: .3em; padding: .5rem; border: 2px solid var(--cizgi); border-radius: 12px; }
+    .ekran.yanlis { border-color: var(--hata); animation: salla .35s; }
+    .tus-takimi { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    button { font: inherit; color: inherit; min-height: 3.5rem; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey); font-size: 1.4rem; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+    button:disabled { opacity: .45; }
+    .ana { background: var(--vurgu); border-color: var(--vurgu); color: #04201d; }
+    .satir { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .durum { padding: .75rem 1rem; border-radius: 8px; background: var(--yuzey); border: 1px solid var(--cizgi); }
+    .durum.iyi { border-color: var(--basari); color: var(--basari); }
+    .durum.kotu { border-color: var(--uyari); color: var(--uyari); }
+    @keyframes salla { 25% { transform: translateX(-6px) } 50% { transform: translateX(6px) } 75% { transform: translateX(-3px) } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kasayı kır</h1>
+    <p class="soluk">000 ile 999 arasında bir şifre. Dene, yanlışsa başka dene.</p>
+    <div class="ekran" id="ekran">___</div>
+    <div class="tus-takimi" id="tuslar"></div>
+    <div class="satir">
+      <button id="rastgele">🎲 Rastgele</button>
+      <button id="dene" class="ana" disabled>Dene</button>
+    </div>
+    <p class="durum" id="durum">Denemelerin: 0</p>
+  </main>
+
+  <script src="/ders-sdk.js"></script>
+  <script>
+    const $ = id => document.getElementById(id)
+    let giris = ''
+    let bekleBitis = 0
+
+    for (const t of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'C']) {
+      const b = document.createElement('button')
+      b.textContent = t
+      b.onclick = () => {
+        if (t === '⌫') giris = giris.slice(0, -1)
+        else if (t === 'C') giris = ''
+        else if (giris.length < 3) giris += t
+        ciz()
+      }
+      $('tuslar').appendChild(b)
+    }
+
+    function ciz() {
+      $('ekran').textContent = giris.padEnd(3, '_')
+      $('dene').disabled = giris.length !== 3 || Date.now() < bekleBitis || !!ders.ortak.acan
+    }
+
+    function dene(tahmin) {
+      ders.gonder({ tahmin })
+      giris = ''
+      ciz()
+    }
+
+    $('dene').onclick = () => dene(giris)
+    $('rastgele').onclick = () => {
+      if (Date.now() < bekleBitis || ders.ortak.acan) return
+      dene(String(Math.floor(Math.random() * 1000)).padStart(3, '0'))
+    }
+
+    function durumYaz(metin, sinif = '') {
+      $('durum').textContent = metin
+      $('durum').className = 'durum ' + sinif
+    }
+
+    ders.degisince(() => {
+      const o = ders.ortak
+      const k = ders.kendi
+      if (o.acan) {
+        durumYaz(k.acti ? `🎉 Sen açtın! Şifre ${o.kod}` : `Kasa açıldı: ${o.acan} buldu (${o.kod})`, 'iyi')
+      } else if (Date.now() >= bekleBitis) {
+        durumYaz(`Denemelerin: ${k.deneme ?? 0}${o.kilit ? ' · Savunma açık: 3 yanlışta 10 sn bekleme' : ''}`)
+      }
+      ciz()
+    })
+
+    ders.dinle(veri => {
+      if (veri.tur === 'yanlis') {
+        $('ekran').classList.remove('yanlis')
+        void $('ekran').offsetWidth
+        $('ekran').classList.add('yanlis')
+        durumYaz(`${veri.tahmin} değil. Denemelerin: ${ders.kendi.deneme ?? 0}`)
+      } else if (veri.tur === 'bekle') {
+        bekleBitis = Date.now() + veri.kalan * 1000
+        const sayac = setInterval(() => {
+          const kalan = Math.ceil((bekleBitis - Date.now()) / 1000)
+          if (kalan <= 0) {
+            clearInterval(sayac)
+            durumYaz('Tekrar deneyebilirsin.')
+          } else {
+            durumYaz(`🔒 Çok fazla yanlış. ${kalan} sn bekle.`, 'kotu')
+          }
+          ciz()
+        }, 250)
+      } else if (veri.tur === 'hata') {
+        durumYaz(veri.mesaj, 'kotu')
+      }
+    })
+  </script>
+</body>
+</html>
